@@ -1,0 +1,2 @@
+# Session PATH for programs started by the desktop, matching the shell's order.
+export PATH="$HOME/bin:$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"

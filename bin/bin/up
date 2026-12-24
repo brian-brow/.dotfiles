@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v yay >/dev/null; then
+  echo "up: yay isn't installed. Build it from the AUR, then run up again:" >&2
+  echo "  git clone https://aur.archlinux.org/yay-bin.git && cd yay-bin && makepkg -si" >&2
+  exit 1
+fi
+
+packages="$HOME/.dotfiles/.packages"
+
+# --install also installs everything in the lists that's missing (a fresh machine).
+missing=()
+case ${1:-} in
+  "") ;;
+  --install)
+    mapfile -t missing < <(comm -23 <(sort -u "$packages/pacman.txt" "$packages/aur.txt") <(pacman -Qq | sort))
+    ;;
+  *)
+    echo "up: unknown option '$1'. The only option is --install." >&2
+    exit 1
+    ;;
+esac
+
+echo "==> System packages (pacman and AUR)"
+yay -Syu --needed "${missing[@]}"
+
+echo "==> mise tools"
+if ! { mise install && mise up; }; then
+  echo "up: mise couldn't install or upgrade every tool (see above). System packages are already upgraded; run 'mise install && mise up' to retry." >&2
+fi
+
+echo "==> Update .packages/pacman.txt and .packages/aur.txt"
+# Write to a temp file first so a failure leaves the old list intact.
+pacman -Qqen > "$packages/pacman.txt.tmp"
+mv "$packages/pacman.txt.tmp" "$packages/pacman.txt"
+pacman -Qqem > "$packages/aur.txt.tmp"
+mv "$packages/aur.txt.tmp" "$packages/aur.txt"
+git -C ~/.dotfiles diff --stat .packages
+
+echo "==> Checks"
+# Dotfile links: a program that saved over a linked file breaks the link.
+if ! stow_out=$(cd "$HOME/.dotfiles" && stow -n -R */ 2>&1); then
+  echo "up: some dotfile links need attention (run 'stow -R <package>' in ~/.dotfiles after fixing):" >&2
+  echo "$stow_out" >&2
+fi
+
+# Orphans: installed as a dependency, needed by nothing. Report only.
+orphans=$(pacman -Qdtq || true)
+if [[ -n $orphans ]]; then
+  echo "Installed as dependencies but needed by nothing (check before removing; 'pacman -D --asexplicit <pkg>' keeps one):"
+  echo "$orphans" | sed 's/^/  /'
+fi
+
+# Reboot: the installed linux package owns one modules folder, named after its
+# kernel. Old folders are kept until reboot, so their presence proves nothing.
+modules_dir=$(pacman -Qlq linux | grep -E '^/usr/lib/modules/[^/]+/$')
+installed_kernel=${modules_dir%/}
+installed_kernel=${installed_kernel##*/}
+if [[ $installed_kernel != "$(uname -r)" ]]; then
+  echo "Kernel $installed_kernel is installed but $(uname -r) is running. Reboot to use it."
+fi

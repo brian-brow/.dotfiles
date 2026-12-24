@@ -1,0 +1,79 @@
+# herdr config — ported from ~/.config/tmux/tmux.conf
+
+onboarding = false
+
+[keys]
+prefix = "ctrl+a"
+
+reload_config = "prefix+q"    # prefix+r renames the tab
+detach = "prefix+d"
+resize_mode = "alt+r"        # moved off its prefix+r default to free it for reload
+
+split_vertical = ["alt+|", "alt+shift+enter"]       # side by side
+split_horizontal = ["alt+minus", "alt+enter"]      # stacked
+
+new_tab = "alt+c"
+switch_tab = "alt+1..9"
+close_pane = "alt+x"
+
+# Rename / close / create (from Omarchy's config)
+rename_tab = "prefix+r"
+rename_workspace = "prefix+shift+r"
+rename_pane = "prefix+shift+o"
+close_tab = "prefix+k"
+close_workspace = "prefix+shift+k"
+new_workspace = "prefix+shift+c"
+
+focus_pane_left = "alt+h"
+focus_pane_down = "alt+j"
+focus_pane_up = "alt+k"
+focus_pane_right = "alt+l"
+
+workspace_picker = "alt+w"
+
+next_workspace = "alt+tab"   # ctrl+tab does not register, do not switch back
+previous_workspace = "alt+shift+tab"
+
+# Navigate mode (prefix+g) only — separate from focus_pane_* above.
+# Swapped from herdr defaults: vim keys walk spaces, arrows walk panes.
+# h/l unbound: spaces are a vertical list. left/right arrows are reserved to panes.
+navigate_workspace_up = "k"
+navigate_workspace_down = "j"
+navigate_pane_up = "up"
+navigate_pane_down = "down"
+
+# Directional resize, like tmux's M-arrows
+resize_pane_left = "alt+left"
+resize_pane_down = "alt+down"
+resize_pane_up = "alt+up"
+resize_pane_right = "alt+right"
+
+[terminal]
+new_cwd = "follow"           # new panes/tabs inherit the current pane's cwd
+
+[ui]
+prompt_new_tab_name = false  # create tabs immediately, as tmux did
+mouse_capture = true
+tab_bar_position = "top"
+hide_tab_bar_when_single_tab = true
+
+# --- Look: Omarchy's theming (from /usr/share/omarchy/config/herdr/config.toml) ---
+# Previous herdr-defaults look: config.toml.pre-omarchy-theme; older custom look: config.toml.mine-bak
+accent = "blue"
+pane_gaps = false
+pane_outer_borders = false
+pane_scrollbars = false
+tab_bar_right = [{ type = "zoom" }, { type = "hostname" }]
+window_title = "{hostname}: {workspace}"
+
+[theme]
+name = "terminal"
+
+[theme.custom]
+# Tab bar on the terminal's own background (see-through under Glassy windows);
+# surface_dim black keeps the active tab's text dark on the accent
+panel_bg = "reset"
+surface_dim = "black"
+
+[update]
+version_check = false

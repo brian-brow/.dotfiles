@@ -1,0 +1,1 @@
+/home/brian/.config/aether/theme/hyprland-lua-theme.lua

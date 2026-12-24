@@ -1,0 +1,36 @@
+[tools]
+claude = "latest"
+starship = "latest"
+node = "lts"
+uv = "latest"
+osv-scanner = "latest"
+bun = "latest"
+go = "latest"
+rust = { version = "latest", components = "rust-analyzer,clippy,rustfmt" }
+hunk = { version = "latest", minimum_release_age = "0s", lazy = true }
+herdr = "latest"
+bat = "latest"
+eza = "latest"
+fd = "latest"
+fzf = "latest"
+jq = "latest"
+lazygit = "latest"
+lazydocker = "latest"
+ripgrep = "latest"
+zoxide = "latest"
+yazi = "latest"
+usage = "latest"
+opencode = "latest"
+gh = "latest"
+tree-sitter = "latest"
+codex = "latest"
+
+[env]
+_.path = ["~/go/bin"]
+
+[settings]
+paranoid = true
+go_set_gobin = false
+
+[settings.upgrade]
+auto_prune = true
