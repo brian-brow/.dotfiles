@@ -24,6 +24,7 @@ BarWidget {
     id: audio
     anchors.fill: parent
     bar: root.bar
+    tooltipText: root.muted ? "muted" : `${Math.floor(root.volume * 100)}%`
     text: OsdIcon.iconFor(root.muted ? "volume-muted" : "volume", Math.round(root.volume * 100))
     onPressed: function(b) {
       if (b === Qt.LeftButton)

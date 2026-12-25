@@ -23,6 +23,9 @@ BarWidget {
     id: wifi
     anchors.fill: parent
     bar: root.bar
+    tooltipText: root.wiredConnected ? "Ethernet"
+      : root.wifiNetwork ? `${root.wifiNetwork.name} (${Math.round(root.strength * 100)}%)`
+      : "Not connected"
     text: WifiIcon.iconFor(root.kind, root.strength * 100, root.limited)
     onPressed: function(b) {
       if (b === Qt.LeftButton)

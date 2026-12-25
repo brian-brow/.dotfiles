@@ -291,8 +291,10 @@ Item {
 
       visible: root.tooltipShown && root.tooltipTarget !== null && root.tooltipText !== "" && root.targetBelongsToWindow(root.tooltipTarget, barWindow)
       color: "transparent"
-      implicitWidth: Math.ceil(tooltipBubble.implicitWidth)
-      implicitHeight: Math.ceil(tooltipBubble.implicitHeight)
+      // Multiples of 4 are whole pixels at quarter-step scales (1.25, 1.5), so
+      // the right and bottom borders aren't clipped. Other scales may still clip.
+      implicitWidth: Math.ceil(tooltipBubble.implicitWidth / 4) * 4
+      implicitHeight: Math.ceil(tooltipBubble.implicitHeight / 4) * 4
 
       // A fresh popup maps at a whole-number scale before it gets the output's
       // fractional one; keep it transparent until the scales match.
@@ -338,6 +340,7 @@ Item {
 
       Rectangle {
         id: tooltipBubble
+        anchors.fill: parent
         opacity: tooltipWindow.revealed ? 1 : 0
         implicitWidth: tooltipLabel.implicitWidth + 20
         implicitHeight: tooltipLabel.implicitHeight + 14

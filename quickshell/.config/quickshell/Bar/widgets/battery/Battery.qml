@@ -19,6 +19,7 @@ BarWidget {
     id: battery
     anchors.fill: parent
     bar: root.bar
+    tooltipText: `${root.fraction * 100}%`
     text: BatteryIcon.iconFor(root.present, root.fraction, root.plugged, root.full)
     // onPressed: function(b) {
     //

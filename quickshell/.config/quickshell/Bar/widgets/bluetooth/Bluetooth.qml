@@ -20,10 +20,14 @@ BarWidget {
     id: bluetooth
     anchors.fill: parent
     bar: root.bar
+    tooltipText: !root.present ? "No Bluetooth adapter"
+      : !root.powered ? "Bluetooth off"
+      : root.connected ? root.connectedDevices.map(d => d.name).join(", ")
+      : "Not connected"
     text: BluetoothIcon.iconFor(root.present, root.powered, root.connected)
     onPressed: function(b) {
       if (b === Qt.LeftButton)
-        Quickshell.execDetached(["hyprctl", "eval", "tui_toggle('bluetooth', 'bluetui')"]);
+      Quickshell.execDetached(["hyprctl", "eval", "tui_toggle('bluetooth', 'bluetui')"]);
     }
   }
 }

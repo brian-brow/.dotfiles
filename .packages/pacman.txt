@@ -110,6 +110,7 @@ ruby
 slurp
 snapper
 sof-firmware
+steam
 stow
 sudo
 swtpm
