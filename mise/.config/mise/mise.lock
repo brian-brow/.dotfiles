@@ -68,6 +68,17 @@ url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-arm64"
 url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012756"
 provenance = "github-attestations"
 
+[[tools.lazydocker]]
+version = "0.25.2"
+backend = "aqua:jesseduffield/lazydocker"
+specifiers = ["0.25.2"]
+
+[tools.lazydocker."platforms.linux-arm64"]
+checksum = "sha256:005c38b685aaa557e7d646d83a3dadb5024340eeed8c6a2e1949eee6f530de23"
+checksum_source = "mise-versions"
+url = "https://github.com/jesseduffield/lazydocker/releases/download/v0.25.2/lazydocker_0.25.2_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/jesseduffield/lazydocker/releases/assets/399711570"
+
 [[tools.lazygit]]
 version = "0.69.0"
 backend = "aqua:jesseduffield/lazygit"
@@ -129,6 +140,17 @@ checksum = "sha256:e6f441fac912f570d5acb20102207d72ed7dd45ce4f14db6396e1a72efbbb
 url = "https://github.com/tree-sitter/tree-sitter/releases/download/v0.27.3/tree-sitter-linux-arm64.gz"
 url_api = "https://api.github.com/repos/tree-sitter/tree-sitter/releases/assets/877102333"
 provenance = "github-attestations"
+
+[[tools.yazi]]
+version = "26.9.1"
+backend = "aqua:sxyazi/yazi"
+specifiers = ["26.9.1"]
+
+[tools.yazi."platforms.linux-arm64"]
+checksum = "sha256:02807f08d6b589b65b7516a4e259d83f5995d7a23bb12b3a155141385b370b3a"
+checksum_source = "mise-versions"
+url = "https://github.com/sxyazi/yazi/releases/download/v26.9.1/yazi-aarch64-unknown-linux-gnu.zip"
+url_api = "https://api.github.com/repos/sxyazi/yazi/releases/assets/539261402"
 
 [[tools.zoxide]]
 version = "0.11.0"
