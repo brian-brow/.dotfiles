@@ -118,19 +118,21 @@ def main():
         sys.exit("Usage: palette.py <image> [--dry-run]")
     image = args[0]
 
-    out = subprocess.run(["aether", "--extract-palette", image, "--json"], capture_output=True, text=True, check=True)
-    extracted = json.loads(out.stdout)["colors"]
-    toml = colors_toml(build(extracted[0], extracted[4]))
+    # out = subprocess.run(["aether", "--extract-palette", image, "--json"], capture_output=True, text=True, check=True)
+    # extracted = json.loads(out.stdout)["colors"]
+    # toml = colors_toml(build(extracted[0], extracted[4]))
 
     if "--dry-run" in sys.argv:
-        print(toml, end="")
+        # print(toml, end="")
         return
-    with tempfile.NamedTemporaryFile("w", suffix=".toml", delete=False) as f:
-        f.write(toml)
+    # with tempfile.NamedTemporaryFile("w", suffix=".toml", delete=False) as f:
+        # f.write(toml)
     try:
-        subprocess.run(["aether", "--import-colors-toml", f.name, "--wallpaper", image], check=True)
+        # subprocess.run(["aether", "--import-colors-toml", f.name, "--wallpaper", image], check=True)
+        subprocess.run(["awww", "img", image, "--transition-type", "center"], check=True)
     finally:
-        os.unlink(f.name)
+        print("ok")
+        #os.unlink(f.name)
 
 
 if __name__ == "__main__":

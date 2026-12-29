@@ -38,6 +38,7 @@ ffmpegthumbnailer
 firefox
 flatpak
 fwupd
+fzf
 geary
 ghostscript
 ghostty

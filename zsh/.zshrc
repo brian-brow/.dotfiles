@@ -49,7 +49,7 @@ autoload -Uz bashcompinit && bashcompinit
 
 # Prompt: starship, with a transient prompt that collapses past prompts to the folder name
 [[ $TERM != dumb ]] && eval "$(starship init zsh)"
-eval "$(zoxide init zsh)"
+eval "$(zoxide init zsh --cmd cd)"
 source <(fzf --zsh)
 
 _transient_prompt() {
