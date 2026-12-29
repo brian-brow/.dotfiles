@@ -22,8 +22,10 @@ cd ~/.dotfiles
 exec zsh -l
 ```
 
-Skip the clone if the branch is already checked out in `~/.dotfiles`. The dry
-run only previews Stow's links. If it reports a conflict, back up the named
+If you already have a checkout on another branch, keep it in place and use a
+separate worktree for `raspberry-pi`. The installer links into the home of the
+account running it, regardless of the worktree directory. The dry run only
+previews Stow's links. If it reports a conflict, back up the named
 file yourself and rerun; the installer doesn't adopt or overwrite files.
 `./install` verifies the pinned ARM64 mise binary, installs the tools from the
 mise lockfile, and links the packages. It does not change your login shell.

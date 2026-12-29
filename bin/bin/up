@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
 # Reapply the pinned user setup. No sudo or system package upgrades.
 set -euo pipefail
-exec "$HOME/.dotfiles/install" "$@"
+script=$(readlink -f -- "${BASH_SOURCE[0]}")
+exec "$(dirname -- "$script")/../../install" "$@"
