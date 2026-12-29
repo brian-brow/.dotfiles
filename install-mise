@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Install the pinned Raspberry Pi build of mise in ~/.local/bin.
+set -euo pipefail
+
+[[ $(uname -s)/$(uname -m) == Linux/aarch64 ]] || {
+  echo 'install-mise: this branch targets 64-bit Linux on Raspberry Pi' >&2
+  exit 1
+}
+
+version=v2026.12.21
+sha256=fefd730df3d53ff0049cc8d376c7e06fe982cce05db4dbbfd617494c2d805f18
+asset="mise-$version-linux-arm64"
+target="$HOME/.local/bin/mise"
+
+if [[ -e $target || -L $target ]]; then
+  if [[ -f $target && -x $target ]] && printf '%s  %s\n' "$sha256" "$target" | sha256sum -c --status; then
+    exit 0
+  fi
+  echo "install-mise: $target already exists and differs; move it aside to install $version" >&2
+  exit 1
+fi
+
+mkdir -p -- "$HOME/.local/bin"
+tmp=$(mktemp -d "$HOME/.local/bin/.mise-install.XXXXXXXX")
+trap 'rm -rf -- "$tmp"' EXIT
+curl -fLSs --retry 2 -o "$tmp/$asset" "https://github.com/jdx/mise/releases/download/$version/$asset"
+printf '%s  %s\n' "$sha256" "$tmp/$asset" | sha256sum -c --status
+chmod 0755 -- "$tmp/$asset"
+ln -T -- "$tmp/$asset" "$target"

@@ -1,9 +1,0 @@
-aether
-claude-desktop
-ente-auth-bin
-helium-browser-bin
-limine-mkinitcpio-hook
-localsend-bin
-vesktop-bin
-yay-bin
-zen-browser-bin

@@ -1,7 +1,7 @@
 export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
-eval "$(mise activate zsh)"
-
-export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
+fi
 
 # --- History ---
 HISTFILE=~/.zsh_history
@@ -32,10 +32,12 @@ bindkey '^[OB' down-line-or-beginning-search
 
 # --- ls: eza with colours and Nerd Font icons ---
 eval "$(dircolors -b)"   # sets LS_COLORS (also used by completion colours below)
-alias ls='eza --group-directories-first --icons=auto'
-alias ll='eza -lh --group-directories-first --icons=auto --git'
-alias la='eza -lah --group-directories-first --icons=auto --git'
-alias lt='eza --tree --level=2 --group-directories-first --icons=auto'
+if (( $+commands[eza] )); then
+  alias ls='eza --group-directories-first --icons=auto'
+  alias ll='eza -lh --group-directories-first --icons=auto --git'
+  alias la='eza -lah --group-directories-first --icons=auto --git'
+  alias lt='eza --tree --level=2 --group-directories-first --icons=auto'
+fi
 
 # --- Completion ---
 autoload -Uz compinit && compinit
@@ -48,9 +50,16 @@ setopt mark_dirs  # trailing / on completed directories
 autoload -Uz bashcompinit && bashcompinit
 
 # Prompt: starship, with a transient prompt that collapses past prompts to the folder name
-[[ $TERM != dumb ]] && eval "$(starship init zsh)"
-eval "$(zoxide init zsh)"
-source <(fzf --zsh)
+if [[ $TERM != dumb ]] && (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
+fi
+if (( $+commands[zoxide] )); then
+  eval "$(zoxide init zsh)"
+fi
+if (( $+commands[fzf] )) && fzf_init=$(fzf --zsh 2>/dev/null); then
+  eval "$fzf_init"
+fi
+unset fzf_init
 
 _transient_prompt() {
   local saved=$PROMPT

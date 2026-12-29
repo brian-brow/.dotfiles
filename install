@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+if [[ $repo != "$(cd -- "$HOME" && pwd -P)/.dotfiles" ]]; then
+  echo 'install: clone this branch to ~/.dotfiles first' >&2
+  exit 1
+fi
+
+case ${1:-} in
+  ''|--dry-run) ;;
+  *) echo 'usage: install [--dry-run]' >&2; exit 2 ;;
+esac
+if (( $# > 1 )); then echo 'usage: install [--dry-run]' >&2; exit 2; fi
+
+for cmd in stow zsh; do
+  if ! command -v "$cmd" >/dev/null; then
+    echo 'install: install the Debian prerequisites first (see README.md)' >&2
+    exit 1
+  fi
+done
+
+cd -- "$repo"
+# Link files, not entire directories: plugins and local state stay out of Git.
+stow_args=(--dir="$repo" --target="$HOME" --no-folding --verbose bin btop mise nvim starship zsh)
+stow --simulate "${stow_args[@]}"
+[[ ${1:-} != --dry-run ]] || exit 0
+
+./install-mise
+export MISE_GLOBAL_CONFIG_FILE="$repo/mise/.config/mise/config.toml"
+mise="$HOME/.local/bin/mise"
+# Skip npm lifecycle scripts per Pi's installation instructions.
+# Ensure mise's Node is available even when running from a fresh Bash login.
+"$mise" install --locked node
+npm_config_ignore_scripts=true "$mise" exec node -- "$mise" install --locked
+stow "${stow_args[@]}"
