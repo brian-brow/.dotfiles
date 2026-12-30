@@ -1,6 +1,6 @@
 return {
     { "bluz71/vim-moonfly-colors", name = "moonfly", lazy = true },
-    { "folke/tokyonight.nvim", name = "tokyonight", lazy = true },
+    { "folke/tokyonight.nvim", name = "tokyonight", lazy = true, opts = { transparent = true } },
     { "catppuccin/nvim", name = "catppuccin", lazy = true },
     { "rose-pine/neovim", name = "rose-pine", lazy = true },
     { "rebelot/kanagawa.nvim", name = "kanagawa", lazy = true },
