@@ -5,6 +5,7 @@ import Quickshell
 import "Bar"
 import "Bar/widgets"
 import "Bar/widgets/clock"
+import "Bar/widgets/agents"
 import "Bar/widgets/wifi"
 import "Bar/widgets/battery"
 import "Bar/widgets/bluetooth"
@@ -40,6 +41,9 @@ ShellRoot {
     rightWidgets: [
       Component {
         ScreenRecord {}
+      },
+      Component {
+        Agents {}
       },
       Component {
         WiFi {}

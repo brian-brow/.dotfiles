@@ -13,6 +13,7 @@ PanelWindow {
   property bool opened: false
   property int cardWidth: 400
   property int cardHeight: 300
+  property int cardTop: Math.round((height - cardHeight) / 2)
 
   signal dismissed()
 
@@ -49,7 +50,8 @@ PanelWindow {
 
     width: overlay.cardWidth
     height: overlay.cardHeight
-    anchors.centerIn: parent
+    anchors.horizontalCenter: parent.horizontalCenter
+    y: overlay.cardTop
 
     color: Commons.Color.popups.background
     border.color: Commons.Color.popups.border

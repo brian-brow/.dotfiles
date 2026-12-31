@@ -39,7 +39,7 @@ Scope {
 
   onOpenedChanged: searchInput.text = ""
 
-  // One app in the list: icon in a fixed slot, then its name.
+  // One app in the list
   component AppRow: Item {
     id: entry
 
@@ -92,7 +92,9 @@ Scope {
   OverlayWindow {
     opened: root.opened
     cardWidth: 300
-    cardHeight: 600
+    readonly property int maxCardHeight: Math.min(600, height)
+    cardTop: Math.round((height - maxCardHeight) / 2)
+    cardHeight: Math.min(maxCardHeight, 100 + root.results.length * 50)
     onDismissed: root.close()
 
     Rectangle {
