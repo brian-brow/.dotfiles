@@ -1,5 +1,6 @@
 # Dynamic theme colors
-config-file = ?"/home/brian/.config/aether/theme/ghostty.conf"
+# config-file = ?"/home/brian/.config/aether/theme/ghostty.conf"
+config-file = "theme.conf"
 
 # Font
 font-family = "JetBrainsMono Nerd Font"
